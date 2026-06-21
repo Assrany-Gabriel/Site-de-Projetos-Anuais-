@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Vista Pesquisa</title>
+    <style>
+        .search-page { max-width: 700px; margin: 0 auto; padding: 20px; }
+        .search-logo { font-size: 52px; margin-bottom: 8px; display: block; text-align: center; }
+        .search-tagline { color: rgba(255,255,255,0.5); font-size: 13px; margin-bottom: 28px; font-family: 'Courier New'; text-align: center; }
+        .search-bar-wrap { display: flex; gap: 10px; margin-bottom: 16px; }
+        .search-input { flex: 1; padding: 12px 20px; border-radius: 28px; border: 2px solid rgba(0,150,255,0.4); background: rgba(255,255,255,0.1); color: white; font-size: 16px; font-family: 'Courier New', Courier, monospace; transition: 0.3s; }
+        .search-input:focus { outline: none; border-color: rgba(0,234,255,0.7); box-shadow: 0 0 16px rgba(0,150,255,0.4); }
+        .search-input::placeholder { color: rgba(255,255,255,0.35); }
+        .btn-search { padding: 12px 22px; border-radius: 28px; background: linear-gradient(to bottom, #002d4b, #2a9afc, #026ec7); color: white; border: 1px solid rgba(255,255,255,0.3); cursor: pointer; font-family: 'Courier New'; font-size: 14px; transition: 0.3s; white-space: nowrap; }
+        .btn-search:hover { transform: scale(1.05); box-shadow: 0 0 14px rgba(0,150,255,0.6); }
+        .engine-tabs { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; }
+        .engine-tab { padding: 6px 18px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.07); color: azure; font-family: 'Courier New'; font-size: 13px; cursor: pointer; transition: 0.2s; }
+        .engine-tab.active, .engine-tab:hover { background: rgba(42,154,252,0.35); border-color: rgba(42,154,252,0.6); }
+        .quick-links { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 18px; }
+        .quick-btn { background: rgba(20,60,120,0.5); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 10px 16px; color: azure; font-family: 'Courier New'; font-size: 13px; cursor: pointer; transition: 0.2s; text-decoration: none; }
+        .quick-btn:hover { transform: scale(1.06); box-shadow: 0 0 10px rgba(0,150,255,0.4); color: white; }
+        .history-list { list-style: none; padding: 0; margin-top: 16px; }
+        .history-list li { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.05); border-radius: 10px; padding: 8px 14px; margin: 6px 0; color: rgba(255,255,255,0.6); font-size: 13px; font-family: 'Courier New'; }
+        .history-list li span { cursor: pointer; transition: 0.2s; }
+        .history-list li span:hover { color: #00eaff; }
+        .history-list li button { background: none; border: none; color: rgba(255,100,100,0.6); cursor: pointer; font-size: 12px; }
+        .history-list li button:hover { color: #ff6060; }
+    </style>
+</head>
+<body>
+    <div style="position: fixed; top: 12px; left: 12px; z-index: 9999;">
+        <a href="index.html" class="botao Clicks">
+            <img src="img/vista_accessibility.ico" style="width:52px; height:52px;" alt="Voltar">
+        </a>
+    </div>
+    <img src="img/vista_accessibility.ico" class="b2 Clicks" alt="Trocar tema">
+    <audio id="som" src="audio/TMNB.mp3"></audio>
+
+    <header>
+        <h1>🔍 Vista Pesquisa</h1>
+    </header>
+
+    <main>
+        <section class="secao">
+            <span class="titulo-secao">🌐 Pesquisar na Web</span>
+            <div class="search-page">
+                <span class="search-logo">🔭</span>
+                <p class="search-tagline">Baseado na estética Frutiger Aero · Pesquise em qualquer motor</p>
+
+                <div class="engine-tabs">
+                    <button class="engine-tab active Clicks" data-engine="google" onclick="selectEngine(this)">Google</button>
+                    <button class="engine-tab Clicks" data-engine="bing" onclick="selectEngine(this)">Bing</button>
+                    <button class="engine-tab Clicks" data-engine="duckduckgo" onclick="selectEngine(this)">DuckDuckGo</button>
+                    <button class="engine-tab Clicks" data-engine="youtube" onclick="selectEngine(this)">YouTube</button>
+                    <button class="engine-tab Clicks" data-engine="wikipedia" onclick="selectEngine(this)">Wikipedia</button>
+                </div>
+
+                <div class="search-bar-wrap">
+                    <input type="text" id="searchInput" class="search-input" placeholder="Digite sua pesquisa...">
+                    <button class="btn-search Clicks" onclick="doSearch()">🔍 Pesquisar</button>
+                </div>
+
+                <div class="quick-links">
+                    <a class="quick-btn Clicks" href="https://google.com" target="_blank">🌐 Google</a>
+                    <a class="quick-btn Clicks" href="https://youtube.com" target="_blank">▶️ YouTube</a>
+                    <a class="quick-btn Clicks" href="https://github.com/Assrany-Gabriel" target="_blank">🐙 GitHub</a>
+                    <a class="quick-btn Clicks" href="https://wikipedia.org" target="_blank">📖 Wikipedia</a>
+                    <a class="quick-btn Clicks" href="https://stackoverflow.com" target="_blank">💻 StackOverflow</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="secao">
+            <span class="titulo-secao">🕓 Histórico de Pesquisas</span>
+            <div class="search-page">
+                <ul id="historyList" class="history-list"></ul>
+                <p id="emptyHistory" style="color:rgba(255,255,255,0.35);font-size:13px;font-family:'Courier New';text-align:center;">Nenhuma pesquisa ainda.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Fruitiger Aero System &copy; 2026 — Gabriel Otávio</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.Clicks').forEach(el => {
+                el.addEventListener('mouseover', () => new Audio('audio/chord7.mp3').play());
+                el.addEventListener('click', () => new Audio('audio/chord7.mp3').play());
+            });
+        });
+
+        const b2 = document.querySelector('.b2');
+        let temaEscuro = true;
+        if (b2) b2.addEventListener('click', () => {
+            temaEscuro = !temaEscuro;
+            document.documentElement.style.backgroundImage = temaEscuro ? 'url("img/Darktheme.webp")' : 'url("img/Lighttheme.webp")';
+            b2.classList.toggle('tema-escuro', !temaEscuro);
+        });
+
+        let engineAtual = 'google';
+        const engines = {
+            google: 'https://www.google.com/search?q=',
+            bing: 'https://www.bing.com/search?q=',
+            duckduckgo: 'https://duckduckgo.com/?q=',
+            youtube: 'https://www.youtube.com/results?search_query=',
+            wikipedia: 'https://pt.wikipedia.org/w/index.php?search='
+        };
+
+        function selectEngine(btn) {
+            document.querySelectorAll('.engine-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            engineAtual = btn.getAttribute('data-engine');
+        }
+
+        function doSearch() {
+            const q = document.getElementById('searchInput').value.trim();
+            if (!q) return;
+            saveHistory(q);
+            window.open(engines[engineAtual] + encodeURIComponent(q), '_blank');
+        }
+
+        document.getElementById('searchInput').addEventListener('keypress', e => { if (e.key === 'Enter') doSearch(); });
+
+        function saveHistory(q) {
+            let hist = JSON.parse(localStorage.getItem('vista_search_hist')) || [];
+            hist = hist.filter(i => i !== q);
+            hist.unshift(q);
+            if (hist.length > 10) hist = hist.slice(0, 10);
+            localStorage.setItem('vista_search_hist', JSON.stringify(hist));
+            renderHistory();
+        }
+
+        function renderHistory() {
+            const hist = JSON.parse(localStorage.getItem('vista_search_hist')) || [];
+            const list = document.getElementById('historyList');
+            const empty = document.getElementById('emptyHistory');
+            list.innerHTML = '';
+            empty.style.display = hist.length ? 'none' : 'block';
+            hist.forEach(q => {
+                const li = document.createElement('li');
+                li.innerHTML = `<span onclick="searchAgain('${q.replace(/'/g,"\\'")}')">🔍 ${q}</span><button onclick="removeHistory('${q.replace(/'/g,"\\'")}')">✕</button>`;
+                list.appendChild(li);
+            });
+        }
+
+        function searchAgain(q) {
+            document.getElementById('searchInput').value = q;
+            doSearch();
+        }
+
+        function removeHistory(q) {
+            let hist = JSON.parse(localStorage.getItem('vista_search_hist')) || [];
+            hist = hist.filter(i => i !== q);
+            localStorage.setItem('vista_search_hist', JSON.stringify(hist));
+            renderHistory();
+        }
+
+        window.addEventListener('load', renderHistory);
+    </script>
+</body>
+</html>

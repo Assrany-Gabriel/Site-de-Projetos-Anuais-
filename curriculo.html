@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Currículo — Gabriel Otávio</title>
+</head>
+<body>
+    <audio id="som" src="audio/TMNB.mp3"></audio>
+
+    <!-- Botão voltar -->
+    <div style="position: absolute; top: 10px; left: 10px;">
+        <a href="index.html" class="botao Clicks">
+            <img src="img/vista_accessibility.ico" style="width:60px; height:60px;" alt="Voltar">
+        </a>
+    </div>
+
+    <!-- Botão trocar tema -->
+    <img src="img/vista_accessibility.ico" class="b2 b1 Clicks" alt="Trocar tema">
+
+    <div class="fundo">
+        <div class="container-curriculo">
+
+            <!-- COLUNA ESQUERDA -->
+            <div class="left">
+                <img src="img/profile2.JPG" class="me" alt="Foto de perfil">
+                <h1>Gabriel Otávio Assrany Nascimento</h1>
+                <h2>Desenvolvedor</h2>
+                <p>Minas Gerais, Belo Horizonte<br>Português</p>
+                <ul>
+                    <li>📍 Belo Horizonte – MG</li>
+                    <li>📧 gabrielassrany@gmail.com</li>
+                    <li>📞 (31) 98624-0873</li>
+                    <li>🎂 07/01/2008</li>
+                    <li>💻 GitHub: <a href="https://github.com/Assrany-Gabriel" class="github b1 Clicks" target="_blank">Assrany-Gabriel</a></li>
+                </ul>
+                <h2>Idiomas</h2>
+                <p>
+                    Português — Nativo<br>
+                    Inglês — Intermediário (boa leitura, pronúncia em desenvolvimento)
+                </p>
+            </div>
+
+            <!-- COLUNA DIREITA -->
+            <div class="right">
+                <section>
+                    <h2>Sobre mim</h2>
+                    <p>
+                        Estudante de Engenharia de Software com interesse em desenvolvimento web e tecnologia.<br>
+                        Busco constantemente aprender novas ferramentas e aprimorar minhas habilidades como desenvolvedor.<br>
+                        Possuo experiência em reparo e manutenção de hardware de computadores,<br>
+                        além de conhecimentos em tecnologias web como HTML, CSS e JavaScript.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Experiência</h2>
+                    <p>Reparo e manutenção de computadores — Atuação informal</p>
+                    <ul>
+                        <li>Diagnóstico de problemas em hardware</li>
+                        <li>Manutenção e reparo de computadores</li>
+                        <li>Instalação e configuração de sistemas</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>Educação</h2>
+                    <p>
+                        Engenharia de Software — PUC Minas (2026 - Atual)<br>
+                        Ensino Médio Completo
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Habilidades</h2>
+                    <ul>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                        <li>Git</li>
+                        <li>Python</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>Projetos</h2>
+                    <p>
+                        Fruitiger Aero System (2026)<br>
+                        Site desenvolvido com HTML, CSS e JavaScript para acompanhamento do semestre na PUC Minas.<br>
+                        GitHub: <a href="https://github.com/Assrany-Gabriel" class="github b1 Clicks" target="_blank">github.com/Assrany-Gabriel</a>
+                    </p>
+                </section>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function attachSounds() {
+            document.querySelectorAll('.Clicks').forEach(el => {
+                if (el.dataset.soundAttached) return;
+                el.dataset.soundAttached = 'true';
+                el.addEventListener('mouseover', () => new Audio('audio/chord7.mp3').play().catch(() => {}));
+                el.addEventListener('click', () => new Audio('audio/chord7.mp3').play().catch(() => {}));
+            });
+        }
+        document.addEventListener('DOMContentLoaded', attachSounds);
+
+        const b2 = document.querySelector('.b2');
+        let temaEscuro = true;
+        if (b2) b2.addEventListener('click', () => {
+            temaEscuro = !temaEscuro;
+            document.documentElement.style.backgroundImage = temaEscuro ? 'url("img/Darktheme.webp")' : 'url("img/Lighttheme.webp")';
+            b2.classList.toggle('tema-escuro', !temaEscuro);
+        });
+    </script>
+</body>
+</html>

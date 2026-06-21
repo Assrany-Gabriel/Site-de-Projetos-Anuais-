@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Detalhes do Item</title>
+</head>
+<body>
+
+    <!-- Botão voltar -->
+    <div style="position: absolute; top: 10px; left: 10px;">
+        <a href="index.html" class="botao Clicks">
+            <img src="img/vista_accessibility.ico" style="width:60px; height:60px;" alt="Voltar">
+        </a>
+    </div>
+
+    <!-- Botão trocar tema -->
+    <img src="img/vista_accessibility.ico" class="b2 Clicks" alt="Trocar tema">
+
+    <!-- Áudio -->
+    <audio id="som" src="audio/TMNB.mp3"></audio>
+
+    <header>
+        <h1 id="tituloItem">Carregando...</h1>
+    </header>
+
+    <main>
+
+        <!-- ===== SEÇÃO 1 - INFORMAÇÕES GERAIS ===== -->
+        <section class="secao" id="secaoDetalhes">
+            <h2 class="titulo-secao">📋 Informações Gerais</h2>
+            <div class="card-detalhe" id="infoGeral">
+                <!-- Preenchido pelo JS -->
+            </div>
+        </section>
+
+        <!-- ===== SEÇÃO 2 - FOTOS VINCULADAS ===== -->
+        <section class="secao" id="secaoFotos">
+            <h2 class="titulo-secao">🖼️ Fotos Vinculadas</h2>
+            <div class="galeria" id="galeriaFotos">
+                <!-- Preenchido pelo JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Fruitiger Aero System &copy; 2026 — Gabriel Otávio</p>
+    </footer>
+
+    <script src="js/dados.js"></script>
+    <script src="js/detalhes.js"></script>
+</body>
+</html>

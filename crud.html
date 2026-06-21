@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>CRUD — Lista de Tarefas</title>
+    <style>
+        .crud-container { max-width: 700px; margin: 0 auto; padding: 20px; }
+        .crud-header { text-align: center; margin-bottom: 28px; }
+        .crud-input-row { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; justify-content: center; }
+        .crud-input { flex: 1; min-width: 200px; padding: 10px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); color: white; font-family: 'Courier New', Courier, monospace; font-size: 15px; }
+        .crud-input::placeholder { color: rgba(255,255,255,0.4); }
+        .crud-input:focus { outline: none; box-shadow: 0 0 10px rgba(0,150,255,0.5); border-color: rgba(0,150,255,0.6); }
+        .btn-add { padding: 10px 22px; border-radius: 12px; background: linear-gradient(to bottom, #002d4b, #2a9afc, #026ec7); color: white; border: 1px solid rgba(255,255,255,0.3); cursor: pointer; font-family: 'Courier New', Courier, monospace; font-size: 15px; transition: 0.3s; }
+        .btn-add:hover { transform: scale(1.06); box-shadow: 0 0 14px rgba(0,150,255,0.6); }
+        .task-list { list-style: none; padding: 0; margin: 0; }
+        .task-item { background: rgba(255,255,255,0.08); border-radius: 12px; padding: 12px 16px; margin: 10px 0; display: flex; justify-content: space-between; align-items: center; gap: 10px; color: azure; border: 1px solid rgba(255,255,255,0.1); transition: 0.2s; }
+        .task-item:hover { background: rgba(255,255,255,0.13); }
+        .task-text { flex: 1; font-size: 15px; }
+        .task-text.done { text-decoration: line-through; opacity: 0.5; }
+        .task-btns { display: flex; gap: 6px; flex-shrink: 0; }
+        .task-btns button { background: linear-gradient(to bottom, #002d4b, #2a9afc, #026ec7); color: white; border: none; border-radius: 8px; padding: 5px 12px; cursor: pointer; font-size: 12px; transition: 0.2s; font-family: 'Courier New', Courier, monospace; }
+        .task-btns button:hover { transform: scale(1.08); box-shadow: 0 0 8px rgba(0,150,255,0.5); }
+        .btn-done { background: linear-gradient(to bottom, #0a4a1a, #22c55e, #15803d) !important; }
+        .btn-del { background: linear-gradient(to bottom, #4a0a0a, #ef4444, #b91c1c) !important; }
+        .stats-bar { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-bottom: 16px; }
+        .stat-chip { background: rgba(42,154,252,0.25); border: 1px solid rgba(42,154,252,0.4); border-radius: 20px; padding: 5px 16px; font-size: 13px; color: azure; }
+        .empty-msg { color: rgba(255,255,255,0.4); font-size: 14px; text-align: center; padding: 20px; }
+    </style>
+</head>
+<body>
+    <div style="position: fixed; top: 12px; left: 12px; z-index: 9999;">
+        <a href="index.html" class="botao Clicks">
+            <img src="img/vista_accessibility.ico" style="width:52px; height:52px;" alt="Voltar">
+        </a>
+    </div>
+    <img src="img/vista_accessibility.ico" class="b2 Clicks" alt="Trocar tema">
+    <audio id="som" src="audio/TMNB.mp3"></audio>
+
+    <header>
+        <h1>📝 Lista de Tarefas</h1>
+    </header>
+
+    <main>
+        <section class="secao">
+            <span class="titulo-secao">⚡ CRUD — Gerenciar Tarefas</span>
+            <div class="crud-container">
+                <div class="stats-bar">
+                    <span class="stat-chip" id="statTotal">Total: 0</span>
+                    <span class="stat-chip" id="statPendente">Pendentes: 0</span>
+                    <span class="stat-chip" id="statFeitas">Concluídas: 0</span>
+                </div>
+                <div class="crud-input-row">
+                    <input type="text" id="inputTarefa" class="crud-input" placeholder="Digite uma nova tarefa...">
+                    <button onclick="adicionarTarefa()" class="btn-add Clicks">+ Adicionar</button>
+                </div>
+                <ul id="lista" class="task-list"></ul>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Fruitiger Aero System &copy; 2026 — Gabriel Otávio</p>
+    </footer>
+
+    <script src="js/dados.js"></script>
+    <script>
+        // Som hover
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.Clicks').forEach(el => {
+                el.addEventListener('mouseover', function () { new Audio('audio/chord7.mp3').play(); });
+                el.addEventListener('click', function () { new Audio('audio/chord7.mp3').play(); });
+            });
+        });
+
+        // Tema b2
+        const b2 = document.querySelector('.b2');
+        let temaEscuro = true;
+        if (b2) b2.addEventListener('click', () => {
+            temaEscuro = !temaEscuro;
+            document.documentElement.style.backgroundImage = temaEscuro ? 'url("img/Darktheme.webp")' : 'url("img/Lighttheme.webp")';
+            b2.classList.toggle('tema-escuro', !temaEscuro);
+        });
+
+        function atualizarStats() {
+            const todos = document.querySelectorAll('#lista .task-text');
+            const feitas = document.querySelectorAll('#lista .task-text.done');
+            document.getElementById('statTotal').textContent = 'Total: ' + todos.length;
+            document.getElementById('statPendente').textContent = 'Pendentes: ' + (todos.length - feitas.length);
+            document.getElementById('statFeitas').textContent = 'Concluídas: ' + feitas.length;
+        }
+
+        function salvar() {
+            const tarefas = Array.from(document.querySelectorAll('#lista li')).map(li => ({
+                texto: li.querySelector('.task-text').textContent,
+                done: li.querySelector('.task-text').classList.contains('done')
+            }));
+            localStorage.setItem('tarefas_crud', JSON.stringify(tarefas));
+            atualizarStats();
+        }
+
+        function criarItem(texto, done = false) {
+            const li = document.createElement('li');
+            li.className = 'task-item';
+            li.innerHTML = `
+                <span class="task-text${done ? ' done' : ''}">${texto}</span>
+                <div class="task-btns">
+                    <button class="btn-done Clicks" onclick="toggleDone(this)">✔</button>
+                    <button class="Clicks" onclick="editarTarefa(this)">✏️</button>
+                    <button class="btn-del Clicks" onclick="removerTarefa(this)">🗑️</button>
+                </div>
+            `;
+            document.getElementById('lista').appendChild(li);
+            // attach sound to new buttons
+            li.querySelectorAll('.Clicks').forEach(el => {
+                el.addEventListener('mouseover', () => new Audio('audio/chord7.mp3').play());
+                el.addEventListener('click', () => new Audio('audio/chord7.mp3').play());
+            });
+            atualizarStats();
+        }
+
+        function adicionarTarefa() {
+            const input = document.getElementById('inputTarefa');
+            const texto = input.value.trim();
+            if (!texto) return;
+            criarItem(texto);
+            input.value = '';
+            salvar();
+        }
+
+        function toggleDone(btn) {
+            btn.closest('li').querySelector('.task-text').classList.toggle('done');
+            salvar();
+        }
+
+        function removerTarefa(btn) { btn.closest('li').remove(); salvar(); }
+
+        function editarTarefa(btn) {
+            const span = btn.closest('li').querySelector('.task-text');
+            const novo = prompt('Editar tarefa:', span.textContent);
+            if (novo !== null && novo.trim()) { span.textContent = novo.trim(); salvar(); }
+        }
+
+        document.getElementById('inputTarefa').addEventListener('keypress', e => { if (e.key === 'Enter') adicionarTarefa(); });
+
+        window.addEventListener('load', () => {
+            const salvas = JSON.parse(localStorage.getItem('tarefas_crud')) || [];
+            salvas.forEach(t => criarItem(t.texto, t.done));
+            if (!salvas.length) {
+                document.getElementById('lista').innerHTML = '<p class="empty-msg">Nenhuma tarefa ainda. Adicione a primeira! 🚀</p>';
+            }
+            atualizarStats();
+        });
+    </script>
+</body>
+</html>

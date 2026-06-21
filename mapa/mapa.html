@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CicloVia Pro — Painel Aero</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <link rel="stylesheet" href="style.css">
+    <!-- Botão voltar estilo do projeto -->
+    <style>
+        .btn-voltar {
+            position: fixed; top: 14px; left: 14px; z-index: 99999;
+            background: linear-gradient(to bottom, #002d4b, #2a9afc, #026ec7);
+            color: white; border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 20px; padding: 8px 18px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px; cursor: pointer;
+            box-shadow: 0 0 12px rgba(0,150,255,0.45);
+            text-decoration: none; display: inline-block;
+            transition: 0.3s;
+        }
+        .btn-voltar:hover { transform: scale(1.08); box-shadow: 0 0 20px rgba(0,150,255,0.8); }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="btn-voltar">← Voltar</a>
+    <div class="aero-container">
+        <header class="search-bar">
+            <div class="logo-area">
+                <span class="logo-icon">🚲</span>
+                <span class="logo-text">CicloVia<b>Pro</b></span>
+            </div>
+            <div class="search-box">
+                <input type="text" id="address-input" placeholder="Buscar endereço, ciclovia ou bairro...">
+                <button id="btn-search" title="Buscar">🔍</button>
+            </div>
+            <button id="btn-geo" class="btn-aero" title="Minha Localização">📍 Minha Posição</button>
+        </header>
+        <main class="main-content">
+            <div id="map"></div>
+            <aside class="tools-sidebar">
+                <div class="weather-widget">
+                    <div class="weather-info">
+                        <span class="weather-icon">☀️</span>
+                        <div>
+                            <div class="temp">24°C</div>
+                            <div class="condition">Tempo Limpo · BH</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sidebar-section">
+                    <h3>Estilo do Mapa</h3>
+                    <div class="basemap-options">
+                        <button class="btn-layer active" data-map="padrao">Clássico</button>
+                        <button class="btn-layer" data-map="escuro">Dark</button>
+                        <button class="btn-layer" data-map="satelite">Satélite</button>
+                    </div>
+                </div>
+                <div class="sidebar-section">
+                    <h3>Ferramentas</h3>
+                    <div class="tool-options">
+                        <button class="btn-tool active" data-mode="pin-alerta">
+                            <span class="icon">⚠️</span> Reportar Alerta
+                        </button>
+                        <button class="btn-tool" data-mode="pin-bomba">
+                            <span class="icon">⛽</span> Bomba de Ar
+                        </button>
+                        <button class="btn-tool" data-mode="rota">
+                            <span class="icon">🌱</span> Traçar Nova Rota
+                        </button>
+                    </div>
+                    <button id="btn-clear-route" class="btn-secondary" style="display: none; margin-top: 8px;">❌ Cancelar Rota</button>
+                </div>
+                <div class="sidebar-section">
+                    <h3>Filtros de Gravidade</h3>
+                    <div class="filter-group">
+                        <label class="check-container">
+                            <input type="checkbox" id="filter-grave" checked>
+                            <span class="checkmark grave"></span> Grave (Vermelho)
+                        </label>
+                        <label class="check-container">
+                            <input type="checkbox" id="filter-medio" checked>
+                            <span class="checkmark medio"></span> Médio (Amarelo)
+                        </label>
+                        <label class="check-container">
+                            <input type="checkbox" id="filter-normal" checked>
+                            <span class="checkmark normal"></span> Normal (Verde)
+                        </label>
+                    </div>
+                </div>
+                <div class="status-panel">
+                    <h3>Modo Operacional</h3>
+                    <div id="current-mode">Modo: Reportar Alerta</div>
+                </div>
+            </aside>
+        </main>
+    </div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="script.js"></script>
+</body>
+</html>

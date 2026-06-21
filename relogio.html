@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Relógio — Horário de Brasília</title>
+    <style>
+        .clock-wrap { display: flex; flex-direction: column; align-items: center; gap: 30px; padding: 20px 0; }
+        .digital-clock {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 72px;
+            font-weight: bold;
+            color: #00eaff;
+            text-shadow: 0 0 20px rgba(0,234,255,0.7), 0 0 40px rgba(0,150,255,0.4);
+            letter-spacing: 8px;
+            background: rgba(0,0,0,0.35);
+            border-radius: 20px;
+            padding: 18px 36px;
+            border: 2px solid rgba(0,234,255,0.3);
+        }
+        .date-display {
+            font-size: 22px;
+            color: azure;
+            letter-spacing: 2px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        .timezone-badge {
+            background: rgba(42,154,252,0.3);
+            border: 1px solid rgba(42,154,252,0.5);
+            border-radius: 20px;
+            padding: 6px 20px;
+            font-size: 14px;
+            color: #7ecfff;
+            font-family: 'Courier New', Courier, monospace;
+            letter-spacing: 1px;
+        }
+        /* Analog clock */
+        .analog-clock { position: relative; width: 200px; height: 200px; border-radius: 50%; background: rgba(20,60,120,0.6); border: 4px solid rgba(0,234,255,0.4); box-shadow: 0 0 30px rgba(0,150,255,0.35), inset 0 0 20px rgba(0,0,0,0.4); }
+        .hand { position: absolute; bottom: 50%; left: 50%; transform-origin: bottom center; border-radius: 4px; }
+        .hour-hand { width: 5px; height: 55px; background: #ffffff; margin-left: -2.5px; box-shadow: 0 0 8px rgba(255,255,255,0.5); }
+        .minute-hand { width: 3px; height: 75px; background: #00eaff; margin-left: -1.5px; box-shadow: 0 0 8px rgba(0,234,255,0.7); }
+        .second-hand { width: 2px; height: 82px; background: #ff6060; margin-left: -1px; box-shadow: 0 0 6px rgba(255,96,96,0.7); }
+        .center-dot { position: absolute; width: 12px; height: 12px; background: #00eaff; border-radius: 50%; top: 50%; left: 50%; transform: translate(-50%, -50%); box-shadow: 0 0 10px rgba(0,234,255,0.8); z-index: 10; }
+        .tick { position: absolute; width: 2px; height: 8px; background: rgba(255,255,255,0.5); top: 8px; left: 50%; transform-origin: bottom center; margin-left: -1px; }
+        .tick.major { height: 14px; width: 3px; background: rgba(0,234,255,0.8); }
+        .world-clocks { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+        .world-card { background: rgba(20,60,120,0.5); border-radius: 14px; padding: 14px 20px; min-width: 140px; text-align: center; border: 1px solid rgba(255,255,255,0.1); }
+        .world-card .city { font-size: 12px; color: rgba(255,255,255,0.5); font-family: 'Courier New'; margin-bottom: 4px; }
+        .world-card .wtime { font-size: 20px; font-family: 'Courier New'; color: azure; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div style="position: fixed; top: 12px; left: 12px; z-index: 9999;">
+        <a href="index.html" class="botao Clicks">
+            <img src="img/vista_accessibility.ico" style="width:52px; height:52px;" alt="Voltar">
+        </a>
+    </div>
+    <img src="img/vista_accessibility.ico" class="b2 Clicks" alt="Trocar tema">
+    <audio id="som" src="audio/TMNB.mp3"></audio>
+
+    <header>
+        <h1>🕐 Horário de Brasília</h1>
+    </header>
+
+    <main>
+        <section class="secao">
+            <span class="titulo-secao">🕐 Hora Atual — Fuso de Brasília (UTC-3)</span>
+            <div class="clock-wrap">
+                <span class="timezone-badge">🇧🇷 America/Sao_Paulo — UTC−3</span>
+                <div class="digital-clock" id="digitalClock">--:--:--</div>
+                <div class="date-display" id="dateDisplay">Carregando...</div>
+
+                <!-- Relógio analógico -->
+                <div class="analog-clock" id="analogClock">
+                    <div class="center-dot"></div>
+                    <div class="hand hour-hand" id="hourHand"></div>
+                    <div class="hand minute-hand" id="minuteHand"></div>
+                    <div class="hand second-hand" id="secondHand"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="secao">
+            <span class="titulo-secao">🌍 Outros Fusos Horários</span>
+            <div class="world-clocks">
+                <div class="world-card"><div class="city">🇧🇷 Brasília</div><div class="wtime" id="wBrasilia">--:--</div></div>
+                <div class="world-card"><div class="city">🇺🇸 Nova York</div><div class="wtime" id="wNY">--:--</div></div>
+                <div class="world-card"><div class="city">🇬🇧 Londres</div><div class="wtime" id="wLondres">--:--</div></div>
+                <div class="world-card"><div class="city">🇯🇵 Tóquio</div><div class="wtime" id="wTokyo">--:--</div></div>
+                <div class="world-card"><div class="city">🇦🇺 Sydney</div><div class="wtime" id="wSydney">--:--</div></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Fruitiger Aero System &copy; 2026 — Gabriel Otávio</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            document.querySelectorAll('.Clicks').forEach(el => {
+                el.addEventListener('mouseover', () => new Audio('audio/chord7.mp3').play());
+                el.addEventListener('click', () => new Audio('audio/chord7.mp3').play());
+            });
+        });
+
+        const b2 = document.querySelector('.b2');
+        let temaEscuro = true;
+        if (b2) b2.addEventListener('click', () => {
+            temaEscuro = !temaEscuro;
+            document.documentElement.style.backgroundImage = temaEscuro ? 'url("img/Darktheme.webp")' : 'url("img/Lighttheme.webp")';
+            b2.classList.toggle('tema-escuro', !temaEscuro);
+        });
+
+        // Add tick marks to analog clock
+        const analogClock = document.getElementById('analogClock');
+        for (let i = 0; i < 60; i++) {
+            const tick = document.createElement('div');
+            tick.className = 'tick' + (i % 5 === 0 ? ' major' : '');
+            tick.style.transform = `rotate(${i * 6}deg)`;
+            analogClock.appendChild(tick);
+        }
+
+        function pad(n) { return String(n).padStart(2, '0'); }
+
+        function formatWorldTime(tz) {
+            return new Date().toLocaleTimeString('pt-BR', { timeZone: tz, hour: '2-digit', minute: '2-digit' });
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const brasiliaTime = new Date(now.toLocaleString('en-US', { timeZone: 'America/Sao_Paulo' }));
+
+            const h = brasiliaTime.getHours();
+            const m = brasiliaTime.getMinutes();
+            const s = brasiliaTime.getSeconds();
+
+            document.getElementById('digitalClock').textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
+
+            const dias = ['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+            const meses = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+            document.getElementById('dateDisplay').textContent =
+                `${dias[brasiliaTime.getDay()]}, ${brasiliaTime.getDate()} de ${meses[brasiliaTime.getMonth()]} de ${brasiliaTime.getFullYear()}`;
+
+            // Analog
+            const secDeg = s * 6;
+            const minDeg = m * 6 + s * 0.1;
+            const hourDeg = (h % 12) * 30 + m * 0.5;
+            document.getElementById('secondHand').style.transform = `rotate(${secDeg}deg)`;
+            document.getElementById('minuteHand').style.transform = `rotate(${minDeg}deg)`;
+            document.getElementById('hourHand').style.transform = `rotate(${hourDeg}deg)`;
+
+            // World clocks
+            document.getElementById('wBrasilia').textContent = formatWorldTime('America/Sao_Paulo');
+            document.getElementById('wNY').textContent = formatWorldTime('America/New_York');
+            document.getElementById('wLondres').textContent = formatWorldTime('Europe/London');
+            document.getElementById('wTokyo').textContent = formatWorldTime('Asia/Tokyo');
+            document.getElementById('wSydney').textContent = formatWorldTime('Australia/Sydney');
+        }
+
+        updateClock();
+        setInterval(updateClock, 1000);
+    </script>
+</body>
+</html>
